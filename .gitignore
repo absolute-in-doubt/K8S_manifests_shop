@@ -1,0 +1,6 @@
+# Secrets
+app/authservice-secret.yaml
+app/orderservice-config.yaml
+app/paymentservice-config.yaml
+app/userservice-config.yaml
+infra/secrets.yaml

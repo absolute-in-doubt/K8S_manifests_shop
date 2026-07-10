@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authservice-config
+  namespace: shop-app
+data:
+  POSTGRES_URL: jdbc:postgresql://authservice-postgres.shop-infra.svc.cluster.local:5432/auth_service_db
+  LIQUIBASE_POSTGRES_URL: jdbc:postgresql://authservice-postgres.shop-infra.svc.cluster.local:5432/auth_service_db
+  USRSVC_CREATE_USER_URI: http://userservice.shop-app.svc.cluster.local:8080/api/v1/users
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jwks-config
+  namespace: shop-app
+data:
+  JWK_ID: key-1
+  JWK_TYPE: RSA
+  JWK_ALG: RS256
+  JWK_P: yf0EZ3KqM-IzZ6Imaoy_LEVZwL62-VLiEf6X3jPIz-J2Z2m_pDyxO93dcytnO1kCGwH0K0QPtmkv4Ai81F2mTTx747I2nXI4jzGI1eEdmT4q-d9HptTFXYfLkoqH6nNaF2LslrdMSHH-8zwzXKjNliTQIUijAs_JioTHsM3an_E
+  JWK_E: AQAB
+  JWK_Q: _F4fNh83aYSNktbt_D4Vrwxc2ko9bzsWxPxMsAwStxDv8KVarsx6aopMFo5eSRlYNCgJGaOdzEOW4y4zo_isOadSwljpmDSISn54-KMEQYZno5MCKF9Y2CgKw6YIkcaCdsj5aY5r7co3dKXtSaQxXBzabBcfFFKOatdeAXWGLj8
+  JWK_QI: EZmdFc85wB1C4ZRLufCKzV-Vkll1jGsUkEuj0yFGBQOgUXrrGTOiYsnjK7IAW-A36U43Gt4SiA97_i2QL-ZIcyzhbQvMErstaArNIRXIkwDp5VLh5fQZKCTysCgYODPx0MUGuAmf3WtwfnxGUF8GlFWQ8CJs6MdCDjymj3FEYT4
+  JWK_DP: O5zvBdDzpqhl33oduGidq2U0XgxrWB48Fm97RtslsyT1KQQuyTwYWsDaMLlomD1mv63N8E8ADCfzNz2c7VhOUpE9RzA7qjAhvTEzX1w3LhkI-gIJ1ZUKQtZnIHK-NlWhCzHo_XpPizoJsqPbzMcNFfj7bDdR1OyaYMVbYjT_ByE
+  JWK_DQ: Lwx1ESf8sqVNp4R-VbpVXI8XeHLCxUvk0NCgk2mMy6hSszCAmXnxkI875DCij0o0UXTtTWRddMldBfmFExq3MQBqw2TEF-YjSpANiX0KvBSMmcg8bL5p19KPPy5jBppVlEOfi_hLUseSUyLj_AiqUxvl9KTS3H0PpAeGtQrt-w0
+  JWK_N: xx9T3cpkdmxZ7WMi_XJkeyy5QOgCS3izcSW_1pXCY2-4j4T3Bq_H4lnfVA0Hn76FFmHaRrCBEA-YLf9CwTBgildjtjOln3Iw1EuudotGgvuBwf7NqbfJwo2bvuMhunRy-8Wjy5QJJni4zqs6pgvzbFv0LS6LHpBSE2dk0XqfR5DjUorNSXIYK32Fssbb3OTBEiaveRr2VZMYb- Z3JHb5F977xezUyxMy2wUgvnsClWoEosIeKeNIrgOh2ci4rKWJYECoFoPA75q94GDTksmSK9W302WQTeDrwIH2ksDIKpl2-sLMb0_xfy8z7VnH4-T6Xlj6j5m5kAx5K7L5zrCqTw

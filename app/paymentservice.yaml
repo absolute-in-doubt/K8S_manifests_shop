@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paymentservice
+  namespace: shop-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paymentservice
+  template:
+    metadata:
+      labels:
+        app: paymentservice
+    spec:
+      containers:
+      - name: paymentservice
+        image: ghcr.io/absolute-in-doubt/pmntsvc:latest
+        ports:
+        - containerPort: 8084
+        envFrom:
+        - configMapRef:
+            name: paymentservice-config
+        - secretRef:
+            name: paymentservice-secret
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8084
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8084
+          initialDelaySeconds: 30
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paymentservice
+  namespace: shop-app
+spec:
+  selector:
+    app: paymentservice
+  ports:
+  - port: 8084
+    targetPort: 8084
