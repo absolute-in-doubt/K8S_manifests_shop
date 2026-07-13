@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: paymentservice-config
+  namespace: shop-app
+data:
+  MONGODB_HOSTNAME: mongodb.shop-infra.svc.cluster.local
+  KAFKA_BOOTSTRAP_SERVERS: kafka.shop-infra.svc.cluster.local:9092
+  UPDATE_ORDER_STATUS_KAFKA_TOPIC_NAME: update_order_status_topic
+  JWKS_URL: http://authservice.shop-app.svc.cluster.local:8081/.well-known/jwks

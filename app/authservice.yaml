@@ -22,8 +22,10 @@ spec:
         envFrom:
         - configMapRef:
             name: authservice-config
-        - configMapRef:
-            name: jwks-config
+        - secretRef:
+            name: jwks-secret
+        - secretRef:
+            name: client-secrets
         - secretRef:
             name: authservice-secret
         readinessProbe:
