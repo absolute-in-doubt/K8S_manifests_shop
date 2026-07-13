@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orderservice-config
+  namespace: shop-app
+data:
+  POSTGRES_URL: jdbc:postgresql://orderservice-postgres.shop-infra.svc.cluster.local:5432/order_service_db
+  JWKS_URL: http://authservice.shop-app.svc.cluster.local:8081/.well-known/jwks
+  USRSVC_GET_USER_URI_NOT_FORMATTED: http://userservice.shop-app.svc.cluster.local:8080/api/v1/users/
+  KAFKA_BOOTSTRAP_SERVERS: kafka.shop-infra.svc.cluster.local:9092
+  UPDATE_ORDER_STATUS_KAFKA_TOPIC_NAME: update_order_status_topic
